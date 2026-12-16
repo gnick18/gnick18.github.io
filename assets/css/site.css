@@ -1,5 +1,5 @@
 /* Dr. Grant R. Nickles, personal website
-   Field Notebook style: Georgia throughout, white background, ink, one rust accent.
+   Field Notebook style: system sans throughout, white background, ink, one rust accent.
    Photo wheel moves continuously and never pauses on hover, touch, or scroll. */
 
 * { box-sizing: border-box; }
@@ -10,7 +10,7 @@ body {
 	margin: 0;
 	background: #ffffff;
 	color: #2b2b26;
-	font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 	font-size: 16.5px;
 	line-height: 1.65;
 	padding: 36px clamp(18px, 5vw, 54px) 46px;
