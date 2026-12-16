@@ -90,8 +90,6 @@ h1 {
 	color: #57534a;
 	margin: 4px 0 0.8em;
 }
-.hero-actions { margin: 0 0 0.6em; }
-.hero-actions a { margin-right: 1.2em; }
 .social-row a { margin-right: 0.9em; white-space: nowrap; }
 
 /* Buttons become plain text links */
@@ -158,18 +156,9 @@ h4 {
 	padding-top: 1px;
 }
 .journey-place { color: #57534a; }
-.journey-tag {
-	font-style: italic;
-	color: #57534a;
-	font-size: 0.92em;
-}
 
 /* Research themes and papers */
 .theme { margin-bottom: 2em; }
-.theme-num {
-	font-style: italic;
-	color: #7a4632;
-}
 .paper-row { margin: 0 0 2em; }
 .paper-fig { margin: 0 0 14px; cursor: pointer; }
 .paper-fig img {
