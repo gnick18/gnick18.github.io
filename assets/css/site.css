@@ -1,6 +1,6 @@
 /* Dr. Grant R. Nickles, personal website
-   Field Notebook style: Georgia throughout, warm paper, ink, one rust accent.
-   Plain static layout. No animation, no marquee, no scroll effects. */
+   Field Notebook style: Georgia throughout, white background, ink, one rust accent.
+   Photo wheel moves continuously and never pauses on hover, touch, or scroll. */
 
 * { box-sizing: border-box; }
 
@@ -8,7 +8,7 @@ html { scroll-behavior: auto; }
 
 body {
 	margin: 0;
-	background: #fbfaf7;
+	background: #ffffff;
 	color: #2b2b26;
 	font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
 	font-size: 16.5px;
@@ -95,26 +95,42 @@ h1 {
 /* Buttons become plain text links */
 .btn { color: #7a4632; text-decoration: underline; }
 
-/* Photos: plain static grid, scrolls normally with the page.
-   No marquee, no carousel, no hover pause, no scroll-jacking. */
+/* Photos: continuously moving wheel. The track holds the photo set twice
+   and slides by exactly half its width, so the loop is seamless. There is
+   deliberately no hover, touch, or scroll pause rule, and touch-action
+   pan-y lets vertical page scrolling pass straight through, so scrolling
+   the page never stops the wheel and the wheel never blocks scrolling. */
 .photo-band {
 	max-width: 660px;
 	margin: 2.6em auto 0;
 	border-top: 1px solid #d8d2c2;
 	padding-top: 1.4em;
+	overflow: hidden;
+	touch-action: pan-y;
 }
 .band-track {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	display: flex;
 	gap: 10px;
+	width: max-content;
+	animation: photo-wheel 60s linear infinite;
+	will-change: transform;
 }
 .band-track img {
-	width: 100%;
+	flex: 0 0 auto;
+	width: 180px;
 	height: 120px;
 	object-fit: cover;
 	border: 1px solid #d8d2c2;
 	background: #fff;
 	cursor: pointer;
+}
+@keyframes photo-wheel {
+	from { transform: translateX(0); }
+	to { transform: translateX(calc(-50% - 5px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.photo-band { overflow-x: auto; }
+	.band-track { animation: none; }
 }
 
 /* Sections */
@@ -287,7 +303,7 @@ figcaption {
 	position: absolute;
 	top: 14px;
 	right: 22px;
-	color: #fbfaf7;
+	color: #ffffff;
 	font-size: 2rem;
 	line-height: 1;
 }

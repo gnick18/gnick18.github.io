@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 	Dr. Grant R. Nickles, personal website
-	Field Notebook style: Georgia throughout, warm paper, ink, one rust accent.
+	Field Notebook style: Georgia throughout, white background, ink, one rust accent.
 	Hand-authored (no template framework).
 -->
 <html lang="en">
@@ -418,7 +418,10 @@
 			if (e.target.tagName === 'A') navLinks.classList.remove('open');
 		});
 
-		// --- Photos: load from manifest into a plain static grid ---
+		// --- Photos: load from manifest into a continuously moving wheel.
+		// The set is duplicated once so the loop is seamless. Nothing pauses
+		// it: no hover pause, no touch or scroll handling, so page scrolling
+		// is never blocked and the wheel keeps moving. ---
 		(function () {
 			var track = document.getElementById('bandTrack');
 			fetch('images/pinwheel/manifest.json')
@@ -433,6 +436,7 @@
 						img.addEventListener('click', function () { openLightbox(this.src); });
 						track.appendChild(img);
 					}
+					data.images.forEach(add);
 					data.images.forEach(add);
 				})
 				.catch(function (e) { console.log('Banner load error:', e); });
