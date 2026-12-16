@@ -90,7 +90,20 @@ h1 {
 	color: #57534a;
 	margin: 4px 0 0.8em;
 }
-.social-row a { margin-right: 0.9em; white-space: nowrap; }
+.social-row { display: flex; gap: 0.55em; flex-wrap: wrap; }
+.social-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid #d8d2c2;
+	border-radius: 50%;
+	color: #57534a;
+	text-decoration: none;
+}
+.social-btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.social-btn:hover, .social-btn:focus-visible { color: #7a4632; border-color: #7a4632; }
 
 /* Buttons become plain text links */
 .btn { color: #7a4632; text-decoration: underline; }
